@@ -5,13 +5,7 @@
 #include <stdlib.h>
 
 // Function to print a string centered in the terminal
-void print_centered(WINDOW *win, int start_row, const char *message) {
-    int rows, cols;
-    getmaxyx(win, rows, cols);  // Get the size of the window
-
-    int start_col = (cols - strlen(message)) / 2; // Calculate the column to start printing
-    mvwprintw(win, start_row, start_col, "%s", message); // Print the message at the center
-}
+void print_centered(WINDOW *win, int start_row, const char *message); 
 
 // Countdown function to display the countdown in the ncurses window
 void countdown(int minutes) {
@@ -72,3 +66,11 @@ int main() {
     return 0;
 }
 
+//functions
+void print_centered(WINDOW *win, int start_row, const char *message) {
+    int rows, cols;
+    getmaxyx(win, rows, cols);  // Get the size of the window
+
+    int start_col = (cols - strlen(message)) / 2; // Calculate the column to start printing
+    mvwprintw(win, start_row, start_col, "%s", message); // Print the message at the center
+}
