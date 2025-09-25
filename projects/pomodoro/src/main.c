@@ -8,38 +8,7 @@
 void print_centered(WINDOW *win, int start_row, const char *message); 
 
 // Countdown function to display the countdown in the ncurses window
-void countdown(int minutes) {
-    int seconds = 0;
-    while (minutes > 0 || seconds > 0) {
-        clear();
-        int rows, cols;
-        getmaxyx(stdscr, rows, cols);
-        int start_row = rows / 2;
-        int start_col = cols / 2;
-        mvprintw(start_row, start_col, "%.2d:%.2d", minutes, seconds);
-        refresh();
-        sleep(1);
-
-        if (seconds == 0) {
-            if (minutes > 0) {
-                minutes--;
-                seconds = 59;
-            } else {
-                break;
-            }
-        } else {
-            seconds--;
-        }
-    }
-    clear();
-    int rows, cols;
-    getmaxyx(stdscr, rows, cols);
-    int start_row = rows / 2;
-    int start_col = cols / 2;
-    mvprintw(start_row, start_col, "Time to stop: 00:00");
-    refresh();
-    sleep(1);
-}
+void countdown(int minutes); 
 
 int main() {
     initscr();
@@ -73,4 +42,38 @@ void print_centered(WINDOW *win, int start_row, const char *message) {
 
     int start_col = (cols - strlen(message)) / 2; // Calculate the column to start printing
     mvwprintw(win, start_row, start_col, "%s", message); // Print the message at the center
+}
+
+
+void countdown(int minutes) {
+    int seconds = 0;
+    while (minutes > 0 || seconds > 0) {
+        clear();
+        int rows, cols;
+        getmaxyx(stdscr, rows, cols);
+        int start_row = rows / 2;
+        int start_col = cols / 2;
+        mvprintw(start_row, start_col, "%.2d:%.2d", minutes, seconds);
+        refresh();
+        sleep(1);
+
+        if (seconds == 0) {
+            if (minutes > 0) {
+                minutes--;
+                seconds = 59;
+            } else {
+                break;
+            }
+        } else {
+            seconds--;
+        }
+    }
+    clear();
+    int rows, cols;
+    getmaxyx(stdscr, rows, cols);
+    int start_row = rows / 2;
+    int start_col = cols / 2;
+    mvprintw(start_row, start_col, "Time to stop: 00:00");
+    refresh();
+    sleep(1);
 }
