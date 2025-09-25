@@ -10,6 +10,7 @@ void print_centered(WINDOW *win, int start_row, const char *message);
 // Countdown function to display the countdown in the ncurses window
 void countdown(int minutes); 
 
+// Main
 int main() {
     initscr();
     cbreak();
