@@ -37,6 +37,7 @@ int main() {
 }
 
 //functions
+//ncurses
 void print_centered(WINDOW *win, int start_row, const char *message) {
     int rows, cols;
     getmaxyx(win, rows, cols);  // Get the size of the window
@@ -45,7 +46,7 @@ void print_centered(WINDOW *win, int start_row, const char *message) {
     mvwprintw(win, start_row, start_col, "%s", message); // Print the message at the center
 }
 
-
+//timer
 void countdown(int minutes) {
     int seconds = 0;
     while (minutes > 0 || seconds > 0) {
