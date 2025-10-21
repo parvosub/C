@@ -19,9 +19,9 @@ int main() {
     getmaxyx(stdscr, rows, cols);
 
     char input[100];
-    mvprintw(0, 0, "Enter time in minutes: ");
+//    mvprintw(0, 0, "Enter time in minutes: "); /*request user input - removed in favor of hard coded time.
     refresh();
-    getnstr(input, sizeof(input) - 1);
+//    getnstr(input, sizeof(input) - 1); /* received user input - removed in favor of hard coded time.
     echo();
 
     int minutes = atoi(input); //atoi changes string to an input
