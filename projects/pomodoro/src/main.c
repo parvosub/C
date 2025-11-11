@@ -13,14 +13,9 @@ void cli_input(int argc, char *argv[]); /* formula for command line arguments */
 // Countdown function to display the countdown in the ncurses window
 void countdown(); 
 
-<<<<<<< HEAD
-// Main
-int main() {
-=======
 // main 
 int main(int argc, char *argv[]) {
     cli_input(argc, argv);
->>>>>>> testing
     initscr();
     cbreak();
     curs_set(true);
@@ -43,11 +38,7 @@ int main(int argc, char *argv[]) {
 }
 
 //functions
-<<<<<<< HEAD
-//ncurses
-=======
 //ncurses window 
->>>>>>> testing
 void print_centered(WINDOW *win, int start_row, const char *message) {
     int rows, cols;
     getmaxyx(win, rows, cols);  // Get the size of the window
@@ -65,16 +56,11 @@ void cli_input(int argc, char *argv[]){
         int reps = atoi(argv[1]);                     /*converts from string to int*/
 }
 
-<<<<<<< HEAD
-//timer
-void countdown(int minutes) {
-=======
 //countdown
 void countdown() {
     int start_row, start_col;
 /* ------ work countdown ------ */
     int minutes = 2;
->>>>>>> testing
     int seconds = 0;
     while (minutes > 0 || seconds > 0) {
         clear();
@@ -133,4 +119,3 @@ void countdown() {
     refresh();
     sleep(3);
 }
-//comment from testing
