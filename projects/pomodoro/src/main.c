@@ -10,8 +10,9 @@ void print_centered(WINDOW *win, int start_row, const char *message);
 // Command line arguments
 void cli_input(int argc, char *argv[]); /* formula for command line arguments */ 
 
-// Countdown function to display the countdown in the ncurses window
-void countdown(); 
+// Countdown function to display the cd_short in the ncurses window
+void cd_short(); 
+void cd_long();
 
 // main 
 int main(int argc, char *argv[]) {
@@ -28,7 +29,8 @@ int main(int argc, char *argv[]) {
     echo();
 
     int start_rows = rows / 2;
-    countdown(); // Call the countdown function directly
+    cd_short(); // Call the cd_short function
+    cd_long(); // Calls the cd_long function
 
     beep(); //system bell
 
@@ -48,7 +50,6 @@ void print_centered(WINDOW *win, int start_row, const char *message) {
 }
 //command line arguments
 void cli_input(int argc, char *argv[]){
-   // printf("argc = %d\n", argc);
     if (argc < 2) {               /* number of arguments, including command*/
         fprintf(stderr, "Error: %s requires at least one argument.\n", argv[0]);
         exit(1);
@@ -56,10 +57,10 @@ void cli_input(int argc, char *argv[]){
         int reps = atoi(argv[1]);                     /*converts from string to int*/
 }
 
-//countdown
-void countdown() {
+//cd_short
+void cd_short() {
     int start_row, start_col;
-/* ------ work countdown ------ */
+/* ------ work cd_short ------ */
     int minutes = 2;
     int seconds = 0;
     while (minutes > 0 || seconds > 0) {
@@ -84,7 +85,7 @@ void countdown() {
         }
     }
 
-/* ------ brake countdown ------ */
+/* ------ break cd_short ------ */
          minutes = 1;
          seconds = 0;
         while (minutes > 0 || seconds > 0 ){
@@ -93,7 +94,61 @@ void countdown() {
             getmaxyx(stdscr, rows, cols);
             int start_row = rows / 2;
             int start_col = cols / 2;
-            mvprintw(start_row, start_col, "Brake: %.2d:%.2d", minutes, seconds);
+            mvprintw(start_row, start_col, "Break: %.2d:%.2d", minutes, seconds);
+            refresh();
+            sleep(1);
+
+            if (seconds == 0) {
+                if (minutes > 0) {
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    break;
+                }
+            } else {
+                seconds--;
+            }
+        }
+}
+
+//cd_long
+void cd_long() {
+    int start_row, start_col;
+/* ------ work cd_long ------ */
+    int minutes = 3;
+    int seconds = 0;
+    while (minutes > 0 || seconds > 0) {
+        clear();
+        int rows, cols;
+        getmaxyx(stdscr, rows, cols);
+        int start_row = rows / 2;
+        int start_col = cols / 2;
+        mvprintw(start_row, start_col, "Focus: %.2d:%.2d", minutes, seconds);
+        refresh();
+        sleep(1);
+
+        if (seconds == 0) {
+            if (minutes > 0) {
+                minutes--;
+                seconds = 59;
+            } else {
+                break;
+            }
+        } else {
+            seconds--;
+        }
+    }
+
+/* ------ break cd_long ------ */
+         minutes = 2;
+         seconds = 0;
+        while (minutes > 0 || seconds > 0 ){
+            clear();
+            int rows, cols;
+            getmaxyx(stdscr, rows, cols);
+            int start_row = rows / 2;
+            int start_col = cols / 2;
+            mvprintw(start_row, start_col, "Break: %.2d:%.2d", minutes, seconds);
             refresh();
             sleep(1);
 
